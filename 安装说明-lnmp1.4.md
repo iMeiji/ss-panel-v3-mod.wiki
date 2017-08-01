@@ -450,6 +450,8 @@ supervisorctl tail -f ssr stderr
 # 如果使用supervisor进程守护，需要修改文件vi /etc/default/supervisor，添加一行：
 ulimit -n 1024000
 ```
+4. 如果采用 HTTPAPI 连接面板的话可以看看这里
+[升级后端](https://github.com/iMeiji/ss-panel-v3-mod/wiki/%E4%BB%8Emaster%E5%88%86%E6%94%AF%E5%8D%87%E7%BA%A7%E5%88%B0new_master%E5%88%86%E6%94%AF#%E5%8D%87%E7%BA%A7%E5%90%8E%E7%AB%AF)
 
 
 
