@@ -1,4 +1,4 @@
-**此文档非来自原作者的 wiki**  
+## 从master分支升级到new_master分支
 
 本文是 sspanel v3 魔改版 master 分支升级到 new_master 分支的记录, 如果你是重新搭建的话建议看另一篇[安装说明-lnmp1.4](https://github.com/iMeiji/ss-panel-v3-mod/wiki/%E5%AE%89%E8%A3%85%E8%AF%B4%E6%98%8E-lnmp1.4), 如果你正在使用 master 分支并且想升级的话建议看下本文...
 
@@ -154,7 +154,9 @@ pip install -r requirements.txt
 
 测试通讯:
 
-`curl 站点地址/mod_mu/func/ping?key= —silent`  
+`curl 站点地址/mod_mu/func/ping?key=WEBAPI_TOKEN`  
+
+其中 `WEBAPI_TOKEN` 为您网站 config/.config.php 内 muKey 的值
 
 有返回pong就表明可以正常通讯了
 
@@ -208,6 +210,14 @@ pip install -r requirements.txt
    > real_ip_recursive on;
    > ```
 
-3. 如果您要使用这个对用户友好的审计规则阻断页面功能，请在 user-config.json 中将 friendly_detect 设置为 1（没有这个设置就自己添加一个），然后试着访问某个在审计规则里的 http 网页就可以看到效果了。当然目前仅对访问 80 端口的 http 请求有效。
+3. 如果使用 nginx 的 real_ip 模块依旧报错, 面板验证不了请求来源的 IP, 这时候就需要修改 hosts 文件
+
+   ```
+   vi /etc/hosts
+   # 添加你的面板IP 和 网站域名 如:
+   1.2.3.4		ss.panel
+   ```
+
+4. 如果您要使用这个对用户友好的审计规则阻断页面功能，请在 user-config.json 中将 friendly_detect 设置为 1（没有这个设置就自己添加一个），然后试着访问某个在审计规则里的 http 网页就可以看到效果了。当然目前仅对访问 80 端口的 http 请求有效。
 
    如果您想自定义这个阻断页面的内容，可以复制 detect.html 为 user-detect.html 然后修改 user-detect.html ，重启后端即可自定义。
